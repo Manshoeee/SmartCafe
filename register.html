@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun Baru - SmartCafe</title>
+  <meta name="description" content="Daftarkan akun SmartCafe Anda dan dapatkan voucher potongan harga spesial member baru.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-cream">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu Kopi</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon" title="Keranjang Belanja">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
+        <a href="register.html" class="btn-register active" id="btnRegisterNav">Register</a>
+        
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button class="user-avatar" id="userAvatar">👤</button>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="profile.html">👤 Profil Saya</a>
+            <a href="orders.html">📦 Pesanan Saya</a>
+            <a href="profile.html#favorites">❤️ Menu Favorit</a>
+            <hr>
+            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register Main Section -->
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-card">
+        
+        <div class="auth-header text-center">
+          <div class="auth-logo">☕</div>
+          <h2>Buat Akun SmartCafe</h2>
+          <p class="text-muted">Nikmati kemudahan memesan kopi artisan dan promo eksklusif setiap hari.</p>
+        </div>
+
+        <form id="registerForm" class="auth-form">
+          <div class="form-group">
+            <label for="registerName">Nama Lengkap <span class="text-danger">*</span></label>
+            <input type="text" id="registerName" class="form-control" placeholder="Nama lengkap Anda" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Alamat Email <span class="text-danger">*</span></label>
+            <input type="email" id="registerEmail" class="form-control" placeholder="nama@email.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="registerPhone">Nomor WhatsApp <span class="text-danger">*</span></label>
+            <input type="tel" id="registerPhone" class="form-control" placeholder="08xxxxxxxxxx" required autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Password <span class="text-danger">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="registerPassword" class="form-control" placeholder="Minimal 6 karakter" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" data-target="registerPassword" title="Lihat password">👁️</button>
+            </div>
+            <small class="text-muted">Gunakan kombinasi huruf dan angka.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="registerConfirmPassword">Konfirmasi Password <span class="text-danger">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Ulangi password" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" data-target="registerConfirmPassword" title="Lihat password">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-block btn-lg" style="margin-top: 20px;">
+            Daftar Sekarang ☕
+          </button>
+        </form>
+
+        <div class="auth-footer text-center">
+          <p>Sudah memiliki akun? <a href="login.html" class="text-gold font-bold">Masuk di sini</a></p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
+          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online terbaik dengan kualitas premium.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menu Cepat</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu Kopi</a></li>
+            <li><a href="promo.html">Promo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="cart.html">Keranjang</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Outlet</h4>
+          <p>Jl. Kopi Nusantara No. 42, Jakarta Selatan<br>📞 +62 812-3456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SmartCafe. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

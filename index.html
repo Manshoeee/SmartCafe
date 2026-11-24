@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCafe - Your Perfect Coffee, Just One Click Away</title>
+  <meta name="description" content="Platform pemesanan kopi modern dan berkualitas tinggi online untuk Dine In, Take Away, dan Delivery.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu Kopi</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon" title="Keranjang Belanja">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
+        <a href="register.html" class="btn-register" id="btnRegisterNav">Register</a>
+        
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button class="user-avatar" id="userAvatar">👤</button>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="profile.html">👤 Profil Saya</a>
+            <a href="orders.html">📦 Pesanan Saya</a>
+            <a href="profile.html#favorites">❤️ Menu Favorit</a>
+            <hr>
+            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" style="background-image: linear-gradient(rgba(30, 18, 16, 0.72), rgba(30, 18, 16, 0.78)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&h=1080&fit=crop');">
+    <div class="container hero-content">
+      <span class="hero-tag">✨ PENGALAMAN KOPI PREMIUM TERBAIK</span>
+      <h1 class="hero-title">Your Perfect Coffee, Just One Click Away.</h1>
+      <p class="hero-subtitle">
+        Nikmati racikan kopi artisan dari biji kopi pilihan Nusantara yang diseduh oleh barista profesional. Pesan online sekarang dengan mudah untuk Dine In, Take Away, atau Delivery langsung ke depan pintu Anda.
+      </p>
+      <div class="hero-buttons">
+        <a href="menu.html" class="btn-primary btn-lg">Pesan Sekarang ☕</a>
+        <a href="promo.html" class="btn-secondary btn-lg">Lihat Promo Spesial 🎉</a>
+      </div>
+
+      <!-- Quick Info Badges -->
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <strong>100%</strong>
+          <span>Arabika Pilihan</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>20+</strong>
+          <span>Varian Minuman</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>&lt; 30 Mnt</strong>
+          <span>Waktu Delivery</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong>4.9 ★</strong>
+          <span>Kepuasan Pelanggan</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Section -->
+  <section class="section categories-section bg-cream">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">KATEGORI PILIHAN</span>
+        <h2 class="section-title">Jelajahi Minuman Favorit Anda</h2>
+        <p class="section-desc">Dari espresso klasik beraroma pekat hingga minuman non-kopi yang segar dan creamy.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="menu.html?category=espresso" class="category-card">
+          <div class="cat-icon">☕</div>
+          <h3>Espresso Based</h3>
+          <p>Espresso murni, Americano, & Long Black yang bold.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+
+        <a href="menu.html?category=coffee-milk" class="category-card">
+          <div class="cat-icon">🥛</div>
+          <h3>Coffee Milk</h3>
+          <p>Cafe Latte, Cappuccino, & Flat White lembut nan creamy.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+
+        <a href="menu.html?category=manual-brew" class="category-card">
+          <div class="cat-icon">🫖</div>
+          <h3>Manual Brew</h3>
+          <p>V60 Pour Over, Aeropress, & French Press beraroma kaya.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+
+        <a href="menu.html?category=signature" class="category-card">
+          <div class="cat-icon">⭐</div>
+          <h3>Signature Coffee</h3>
+          <p>Koleksi racikan rahasia barista khas SmartCafe.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+
+        <a href="menu.html?category=non-coffee" class="category-card">
+          <div class="cat-icon">🍫</div>
+          <h3>Non-Coffee</h3>
+          <p>Belgium Chocolate, Uji Matcha, & Vanilla Milkshake.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+
+        <a href="menu.html?category=tea" class="category-card">
+          <div class="cat-icon">🍵</div>
+          <h3>Tea & Refreshment</h3>
+          <p>Artisan Green Tea, Lemon Tea segar, & Berry Smoothie.</p>
+          <span class="cat-link">Lihat Menu →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Products Section -->
+  <section class="section popular-section" id="popular">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-tag">FAVORIT PELANGGAN</span>
+          <h2 class="section-title">Menu Kopi Paling Populer</h2>
+        </div>
+        <a href="menu.html" class="btn-outline">Lihat Semua Menu (18) →</a>
+      </div>
+
+      <div class="products-grid" id="popularProductsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner Section -->
+  <section class="section promo-highlight-section bg-dark text-white">
+    <div class="container">
+      <div class="promo-highlight-card">
+        <div class="promo-badge-tag">🔥 PENAWARAN TERBATAS HARI INI</div>
+        <h2>Gunakan Voucher & Nikmati Diskon Hingga 20%</h2>
+        <p>Gunakan kode promo saat checkout untuk mendapatkan potongan harga spesial pada pesanan pertama Anda.</p>
+        
+        <div class="voucher-pills-row">
+          <div class="voucher-pill" onclick="copyPromoCode('KOPI10')">
+            <span class="pill-label">Diskon 10% Semua Menu:</span>
+            <strong class="pill-code">KOPI10</strong>
+            <span class="copy-hint">📋 Klik Salin</span>
+          </div>
+
+          <div class="voucher-pill" onclick="copyPromoCode('HEMAT20')">
+            <span class="pill-label">Diskon 20% Min. Rp 75rb:</span>
+            <strong class="pill-code">HEMAT20</strong>
+            <span class="copy-hint">📋 Klik Salin</span>
+          </div>
+
+          <div class="voucher-pill" onclick="copyPromoCode('GRATIS_ONGKIR')">
+            <span class="pill-label">Gratis Ongkir Delivery:</span>
+            <strong class="pill-code">GRATIS_ONGKIR</strong>
+            <span class="copy-hint">📋 Klik Salin</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 25px;">
+          <a href="promo.html" class="btn-primary">Lihat Seluruh Promo & Syarat →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section features-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">KEUNGGULAN KAMI</span>
+        <h2 class="section-title">Mengapa Memilih SmartCafe?</h2>
+        <p class="section-desc">Kami menghadirkan standar coffee shop bintang lima dengan kemudahan teknologi masa kini.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3>100% Biji Kopi Premium</h3>
+          <p>Dipetik langsung dari petani lokal terbaik Indonesia dan dipanggang secara presisi untuk cita rasa optimal.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Pemesanan Cepat & Fleksibel</h3>
+          <p>Pilih santap di tempat (Dine In), ambil sendiri (Take Away), atau delivery kilat tanpa perlu antre panjang.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>Pengantaran Suhu Terjaga</h3>
+          <p>Packaging khusus thermal menjaga minuman panas tetap hangat dan es kopi tetap dingin menyegarkan.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Metode Bayar Lengkap</h3>
+          <p>Dukungan pembayaran praktis melalui QRIS, Transfer Bank, hingga tunai langsung saat pesanan tiba.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section testimonials-section bg-cream">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">KATA MEREKA</span>
+        <h2 class="section-title">Pengalaman Pelanggan Kami</h2>
+        <p class="section-desc">Dengarkan apa kata para pecinta kopi yang telah menikmati sajian SmartCafe.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "V60 Pour Over-nya luar biasa jernih dengan notes fruity yang sangat kentara. Pemesanan via websitenya juga sangat lancar dan cepat!"
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">👨‍💼</div>
+            <div>
+              <strong>Reza Rahardian</strong>
+              <span class="text-muted text-sm">Coffee Enthusiast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "Cafe Latte dan Caramel Macchiato di sini jadi langganan harian kami di kantor. Fitur takeaway sangat membantu menghemat waktu istirahat!"
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">👩‍💻</div>
+            <div>
+              <strong>Sarah Amelia</strong>
+              <span class="text-muted text-sm">Product Designer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "Matcha Latte-nya beneran otentik tanpa rasa manis berlebih. Pengirimannya tepat waktu dan packaging sangat aman tanpa tumpah."
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">🧑‍🎨</div>
+            <div>
+              <strong>Budi Santoso</strong>
+              <span class="text-muted text-sm">Arsitek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="section cta-section text-center text-white" style="background-image: linear-gradient(rgba(45, 27, 24, 0.88), rgba(45, 27, 24, 0.92)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&h=600&fit=crop');">
+    <div class="container">
+      <span class="cta-tag">WAKTUNYA NGOPI</span>
+      <h2 class="cta-title">Siap Menikmati Secangkir Kopi Terbaik Hari Ini?</h2>
+      <p class="cta-desc">Hanya butuh beberapa detik untuk memilih dan memesan minuman favorit Anda.</p>
+      <div class="cta-actions">
+        <a href="menu.html" class="btn-primary btn-lg">Pesan Kopi Sekarang ☕</a>
+        <a href="contact.html" class="btn-secondary btn-lg">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
+          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online modern dengan komitmen kualitas rasa premium dan kepuasan pelanggan.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">📷</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook">📘</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter">🐦</a>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu Pilihan</h4>
+          <ul>
+            <li><a href="menu.html?category=espresso">Espresso Based</a></li>
+            <li><a href="menu.html?category=coffee-milk">Coffee Milk</a></li>
+            <li><a href="menu.html?category=manual-brew">Manual Brew</a></li>
+            <li><a href="menu.html?category=signature">Signature Drinks</a></li>
+            <li><a href="menu.html?category=non-coffee">Non-Coffee & Tea</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan & Akun</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="orders.html">Riwayat Pesanan</a></li>
+            <li><a href="profile.html">Profil Saya</a></li>
+            <li><a href="promo.html">Voucher & Promo</a></li>
+            <li><a href="admin/dashboard.html" class="text-gold">🛡️ Portal Admin</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informasi Outlet</h4>
+          <ul>
+            <li>📍 Jl. Kopi Nusantara No. 42, Jakarta Selatan</li>
+            <li>📞 +62 812-3456-7890</li>
+            <li>✉️ hello@smartcafe.id</li>
+            <li>🕐 Buka Setiap Hari: 08:00 - 22:00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SmartCafe. Dibuat dengan cinta untuk para penikmat kopi Indonesia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script>
+    // Copy promo code utility
+    function copyPromoCode(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`Kode "${code}" berhasil disalin ke clipboard!`, 'success');
+      }).catch(() => {
+        showToast(`Kode: ${code}`, 'info');
+      });
+    }
+
+    // Render popular products on index page
+    document.addEventListener('DOMContentLoaded', function () {
+      const products = getProducts();
+      const popular = products.filter(p => p.popular).slice(0, 4);
+      const grid = document.getElementById('popularProductsGrid');
+      
+      if (grid && popular.length > 0) {
+        grid.innerHTML = popular.map(p => {
+          const isFav = isFavorite(p.id);
+          return `
+            <div class="product-card" data-id="${p.id}">
+              <div class="product-image">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                <span class="badge-popular">★ Populer</span>
+                <button class="favorite-btn ${isFav ? 'active' : ''}" 
+                        onclick="toggleFavHome(${p.id}, this)" title="Favorit">
+                  ${isFav ? '❤️' : '🤍'}
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-desc">${p.description}</p>
+                <div class="product-meta">
+                  <div class="product-rating">
+                    <span class="rating-stars">${renderStars(p.rating)}</span>
+                    <span class="rating-value">(${p.rating})</span>
+                  </div>
+                  <span class="stock-info text-muted">Stok: <strong>${p.stock}</strong></span>
+                </div>
+                <div class="product-footer">
+                  <div class="product-price">${formatRupiah(p.price)}</div>
+                  <button class="btn-primary btn-add-cart" onclick="addToCart(${p.id}, 1)">
+                    + Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    });
+
+    function toggleFavHome(id, btn) {
+      const nowFav = toggleFavorite(id);
+      btn.innerHTML = nowFav ? '❤️' : '🤍';
+      showToast(nowFav ? 'Ditambahkan ke favorit!' : 'Dihapus dari favorit.', 'info');
+    }
+  </script>
+</body>
+</html>

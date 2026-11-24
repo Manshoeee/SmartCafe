@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Produk Kopi - SmartCafe Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminProductsView">
+
+  <div class="admin-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="dashboard.html" class="admin-logo">
+          ☕ Smart<span class="logo-accent">Cafe</span> <small class="admin-badge">ADMIN</small>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="nav-section-label">MENU UTAMA</div>
+        <a href="dashboard.html" class="admin-nav-item">
+          <span class="nav-icon">📊</span> Ringkasan Dashboard
+        </a>
+        <a href="products.html" class="admin-nav-item active">
+          <span class="nav-icon">📦</span> Kelola Menu Produk
+        </a>
+        <a href="orders.html" class="admin-nav-item">
+          <span class="nav-icon">🛒</span> Kelola Pesanan
+        </a>
+        <a href="customers.html" class="admin-nav-item">
+          <span class="nav-icon">👥</span> Data Pelanggan
+        </a>
+        <a href="vouchers.html" class="admin-nav-item">
+          <span class="nav-icon">🎫</span> Promo & Voucher
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 25px;">PINTASAN</div>
+        <a href="../index.html" class="admin-nav-item" target="_blank">
+          <span class="nav-icon">🌐</span> Buka Website Toko ↗
+        </a>
+        <button type="button" class="admin-nav-item text-danger" onclick="adminLogout()" style="width:100%; border:none; background:none; text-align:left; cursor:pointer;">
+          <span class="nav-icon">🚪</span> Keluar Sesi Admin
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-pill">
+          <div class="user-avatar-sm">👤</div>
+          <div class="user-info-text">
+            <strong id="adminUserName">Admin SmartCafe</strong>
+            <small id="adminUserRole">Administrator</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="topbar-toggle-btn" aria-label="Toggle Sidebar">
+            ☰
+          </button>
+          <h2 class="topbar-title">Manajemen Menu & Stok Minuman</h2>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="btnAddNewProduct" class="btn-primary btn-sm">
+            + Tambah Menu Baru
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="admin-content">
+        
+        <div class="admin-card">
+          <div class="admin-card-header flex-header">
+            <div>
+              <h3>Katalog Produk SmartCafe</h3>
+              <p class="text-muted text-sm">Kelola harga, stok, ketersediaan, dan rincian seluruh minuman kopi.</p>
+            </div>
+
+            <!-- Controls (Search & Category filter) -->
+            <div class="admin-table-controls">
+              <div class="search-bar-box" style="width: 250px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="adminProductSearch" placeholder="Cari nama menu...">
+              </div>
+
+              <select id="adminProductCatFilter" class="custom-select-sm">
+                <option value="all">Semua Kategori</option>
+                <option value="espresso">Espresso Based</option>
+                <option value="coffee-milk">Coffee Milk</option>
+                <option value="manual-brew">Manual Brew</option>
+                <option value="signature">Signature Coffee</option>
+                <option value="non-coffee">Non-Coffee</option>
+                <option value="tea">Tea & Refreshment</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">Foto</th>
+                  <th>Nama Minuman</th>
+                  <th>Kategori</th>
+                  <th>Harga Satuan</th>
+                  <th>Stok</th>
+                  <th>Status Jual</th>
+                  <th style="width: 100px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content modal-form-card">
+      <button class="modal-close-btn" onclick="closeModal('productModal')">&times;</button>
+      <h3 id="productModalTitle" class="modal-heading">Tambah Menu Kopi Baru</h3>
+      
+      <form id="productForm" style="margin-top: 15px;">
+        <input type="hidden" id="productId">
+
+        <div class="form-group">
+          <label for="productName">Nama Menu <span class="text-danger">*</span></label>
+          <input type="text" id="productName" class="form-control" placeholder="Contoh: Caramel Macchiato" required>
+        </div>
+
+        <div class="form-row" style="display: flex; gap: 15px;">
+          <div class="form-group" style="flex: 1;">
+            <label for="productCategory">Kategori <span class="text-danger">*</span></label>
+            <select id="productCategory" class="form-control" required>
+              <option value="espresso">Espresso Based</option>
+              <option value="coffee-milk">Coffee Milk</option>
+              <option value="manual-brew">Manual Brew</option>
+              <option value="signature">Signature Coffee</option>
+              <option value="non-coffee">Non-Coffee</option>
+              <option value="tea">Tea & Refreshment</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+            <label for="productPrice">Harga (Rp) <span class="text-danger">*</span></label>
+            <input type="number" id="productPrice" class="form-control" placeholder="28000" min="1000" step="500" required>
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+            <label for="productStock">Jumlah Stok <span class="text-danger">*</span></label>
+            <input type="number" id="productStock" class="form-control" placeholder="50" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productImage">URL Foto Menu</label>
+          <input type="url" id="productImage" class="form-control" placeholder="https://images.unsplash.com/...">
+          <small class="text-muted">Gunakan tautan gambar beresolusi tinggi (Unsplash disarankan).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="productDescription">Deskripsi Minuman & Komposisi</label>
+          <textarea id="productDescription" class="form-control" rows="3" placeholder="Jelaskan aroma, notes rasa, dan keistimewaan menu ini..."></textarea>
+        </div>
+
+        <div class="checkboxes-row" style="display:flex; gap:25px; margin: 15px 0;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="productPopular">
+            <strong>Tandai sebagai Menu Populer</strong>
+          </label>
+
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="productAvailable" checked>
+            <strong>Status Tersedia (Aktif Dijual)</strong>
+          </label>
+        </div>
+
+        <div class="modal-form-actions" style="margin-top: 20px; display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn-outline" onclick="closeModal('productModal')">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami - SmartCafe</title>
+  <meta name="description" content="Kisah, visi, misi, dan komitmen SmartCafe dalam menyajikan kopi premium nusantara secara modern.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu Kopi</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="about.html" class="active">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon" title="Keranjang Belanja">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
+        <a href="register.html" class="btn-register" id="btnRegisterNav">Register</a>
+        
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button class="user-avatar" id="userAvatar">👤</button>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="profile.html">👤 Profil Saya</a>
+            <a href="orders.html">📦 Pesanan Saya</a>
+            <a href="profile.html#favorites">❤️ Menu Favorit</a>
+            <hr>
+            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header" style="background-image: linear-gradient(rgba(35, 20, 18, 0.75), rgba(35, 20, 18, 0.82)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&h=400&fit=crop');">
+    <div class="container page-header-content text-center">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> &gt; <span>Tentang Kami</span>
+      </div>
+      <h1 class="page-title">Tentang SmartCafe</h1>
+      <p class="page-subtitle">Dedikasi kami untuk secangkir kopi sempurna dan kemudahan gaya hidup modern Anda.</p>
+    </div>
+  </header>
+
+  <!-- Story Section -->
+  <main class="section about-story-section">
+    <div class="container">
+      
+      <div class="two-col-layout">
+        <div class="col-image">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&h=600&fit=crop" alt="SmartCafe Outlet Interior" class="rounded-image shadow-lg">
+          <div class="experience-badge">
+            <strong class="text-gold">100%</strong>
+            <span>Artisan Nusantara</span>
+          </div>
+        </div>
+
+        <div class="col-text">
+          <span class="section-tag">KISAH KAMI</span>
+          <h2 class="section-title">Perjalanan Membawa Kopi Berkualitas ke Genggaman Anda</h2>
+          <p class="lead-text">
+            <strong>SmartCafe</strong> lahir dari kecintaan mendalam terhadap kekayaan kopi Nusantara dan keinginan untuk menjembatani kesenjangan antara kopi artisan berkualitas tinggi dengan kemudahan hidup masyarakat urban.
+          </p>
+          <p>
+            Didirikan pada tahun 2024 di Jakarta, kami percaya bahwa setiap orang berhak menikmati secangkir kopi segar berkualitas tanpa harus terjebak antrean berjam-jam atau mengorbankan waktu produktif mereka.
+          </p>
+          <p>
+            Dengan memadukan seni seduh barista bersertifikat dan platform digital yang intuitif, SmartCafe memungkinkan pelanggan memesan kopi favorit mereka untuk disantap di outlet (Dine In), diambil saat dalam perjalanan (Take Away), maupun diantar cepat ke kantor atau rumah (Delivery).
+          </p>
+          <div class="founder-quote">
+            <em>"Kopi bukan sekadar minuman penahan kantuk, ia adalah medium inspirasi dan koneksi antar manusia."</em>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Vision & Mission Section -->
+  <section class="section vision-mission-section bg-cream">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">ARAH & TUJUAN</span>
+        <h2 class="section-title">Visi & Misi SmartCafe</h2>
+        <p class="section-desc">Prinsip fundamental yang memandu setiap langkah kami dalam berinovasi.</p>
+      </div>
+
+      <div class="vision-mission-grid">
+        <!-- Visi Card -->
+        <div class="vm-card">
+          <div class="vm-icon">🎯</div>
+          <h3>Visi Kami</h3>
+          <p>
+            Menjadi platform coffee shop dan online ordering terdepan di Indonesia yang memperkaya pengalaman menikmati kopi artisan Nusantara melalui teknologi yang ramah, cepat, dan transparan.
+          </p>
+        </div>
+
+        <!-- Misi Card -->
+        <div class="vm-card">
+          <div class="vm-icon">🚀</div>
+          <h3>Misi Kami</h3>
+          <ul class="vm-list">
+            <li><strong>Kualitas Tanpa Kompromi:</strong> Menggunakan 100% biji kopi pilihan dari perkebunan terbaik Gayo, Toraja, Kintamani, dan Java.</li>
+            <li><strong>Teknologi Memudahkan:</strong> Mengembangkan platform pemesanan online tanpa friksi dengan real-time order tracking.</li>
+            <li><strong>Pemberdayaan Petani:</strong> Mendukung ekosistem perdagangan berkeadilan (fair trade) bagi komunitas petani kopi lokal.</li>
+            <li><strong>Pelayanan Sepenuh Hati:</strong> Menyajikan setiap cangkir dengan standar higienis dan keramahan barista profesional.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="section values-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">NILAI UTAMA</span>
+        <h2 class="section-title">Nilai-Nilai yang Kami Pegang Teguh</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon">🌱</div>
+          <h4>Keberlanjutan (Sustainability)</h4>
+          <p class="text-muted text-sm">Kemasan ramah lingkungan dan ampas kopi yang didaur ulang untuk kompos.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">⏱️</div>
+          <h4>Presisi & Kecepatan</h4>
+          <p class="text-muted text-sm">Setiap ekstraksi espresso diukur dengan timbangan presisi untuk konsistensi rasa.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <h4>Transparansi Penuh</h4>
+          <p class="text-muted text-sm">Informasi origin biji kopi, proses roasting, dan takaran yang jelas pada setiap menu.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">💡</div>
+          <h4>Inovasi Berkelanjutan</h4>
+          <p class="text-muted text-sm">Terus mengeksplorasi kreasi minuman signature dan teknologi pemesanan modern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Info & Atmosphere -->
+  <section class="section outlet-atmosphere-section bg-dark text-white">
+    <div class="container">
+      <div class="two-col-layout" style="align-items: center;">
+        <div>
+          <span class="section-tag" style="color:#C69C6D;">KUNJUNGI KAMI</span>
+          <h2 style="color:#fff; margin-bottom: 20px;">Suasana Hangat di Outlet SmartCafe</h2>
+          <p style="color:#ddd; margin-bottom: 25px;">
+            Selain memesan online, Anda selalu disambut hangat di cafe kami yang nyaman dengan fasilitas Wi-Fi berkecepatan tinggi, stopkontak melimpah, dan playlist musik santai yang mendukung produktivitas kerja maupun kumpul santai.
+          </p>
+
+          <div class="hours-card">
+            <h4>🕐 Jam Operasional Outlet & Pemesanan:</h4>
+            <div class="hours-row">
+              <span>Senin - Jumat:</span>
+              <strong>08:00 - 22:00 WIB</strong>
+            </div>
+            <div class="hours-row">
+              <span>Sabtu - Minggu & Libur Nasional:</span>
+              <strong>08:00 - 23:00 WIB</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 25px;">
+            <a href="contact.html" class="btn-primary">Lihat Petunjuk Arah Outlet →</a>
+          </div>
+        </div>
+
+        <div>
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&h=600&fit=crop" alt="Barista at work" class="rounded-image shadow-lg">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
+          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online terbaik dengan kualitas premium.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu Kopi</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang</a></li>
+            <li><a href="orders.html">Pesanan</a></li>
+            <li><a href="profile.html">Akun Saya</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li>📍 Jl. Kopi Nusantara No. 42, Jakarta</li>
+            <li>📞 +62 812-3456-7890</li>
+            <li>✉️ hello@smartcafe.id</li>
+            <li>🕐 08:00 - 22:00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SmartCafe. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

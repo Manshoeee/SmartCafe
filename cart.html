@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja - SmartCafe</title>
+  <meta name="description" content="Keranjang belanja pesanan minuman SmartCafe Anda.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu Kopi</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon active" title="Keranjang Belanja">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
+        <a href="register.html" class="btn-register" id="btnRegisterNav">Register</a>
+        
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button class="user-avatar" id="userAvatar">👤</button>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="profile.html">👤 Profil Saya</a>
+            <a href="orders.html">📦 Pesanan Saya</a>
+            <a href="profile.html#favorites">❤️ Menu Favorit</a>
+            <hr>
+            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header" style="background-image: linear-gradient(rgba(35, 20, 18, 0.75), rgba(35, 20, 18, 0.82)), url('https://images.unsplash.com/photo-1497636577773-f1231844b336?w=1600&h=400&fit=crop');">
+    <div class="container page-header-content text-center">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> &gt; <span>Keranjang Belanja</span>
+      </div>
+      <h1 class="page-title">Keranjang Belanja</h1>
+      <p class="page-subtitle">Periksa kembali daftar pesanan kopi Anda sebelum melanjutkan ke proses checkout.</p>
+    </div>
+  </header>
+
+  <!-- Cart Section -->
+  <main class="section cart-section">
+    <div class="container">
+
+      <!-- Two-Column Cart Layout -->
+      <div class="cart-layout-grid" id="cartContent">
+        
+        <!-- Left Column: Items List -->
+        <div class="cart-items-column">
+          <div class="cart-header-row">
+            <h3>Daftar Menu Pesanan</h3>
+            <button class="btn-text-danger" onclick="clearCartConfirm()">Kosongkan Keranjang</button>
+          </div>
+
+          <div class="cart-items-container" id="cartItems">
+            <!-- Rendered by cart.js -->
+          </div>
+
+          <div class="cart-continue-shopping">
+            <a href="menu.html" class="btn-outline">← Tambah Menu Lainnya</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Cart Summary -->
+        <div class="cart-summary-column">
+          <div class="summary-card">
+            <h3 class="summary-title">Ringkasan Pesanan</h3>
+
+            <!-- Voucher Box -->
+            <div class="voucher-box">
+              <label for="voucherInput">Punya Kode Promo / Voucher?</label>
+              <div class="voucher-input-group">
+                <input type="text" id="voucherInput" placeholder="Contoh: KOPI10" style="text-transform:uppercase;">
+                <button type="button" class="btn-primary" id="applyVoucherBtn">Gunakan</button>
+              </div>
+              <div id="voucherStatus" style="display:none; margin-top: 10px;"></div>
+              <small class="text-muted" style="display:block; margin-top: 6px;">
+                💡 Coba: <strong>KOPI10</strong> (Diskon 10%) atau <strong>HEMAT20</strong>
+              </small>
+            </div>
+
+            <hr class="summary-divider">
+
+            <!-- Price Breakdown -->
+            <div class="summary-lines">
+              <div class="summary-row">
+                <span>Subtotal Menu:</span>
+                <strong id="cartSubtotal">Rp 0</strong>
+              </div>
+
+              <div class="summary-row text-success" id="discountRow" style="display:none;">
+                <span>Diskon Voucher:</span>
+                <strong id="cartDiscount">-Rp 0</strong>
+              </div>
+
+              <div class="summary-row total-row">
+                <span>Estimasi Total:</span>
+                <strong class="text-gold" id="cartTotal">Rp 0</strong>
+              </div>
+            </div>
+
+            <p class="summary-note text-muted">
+              * Biaya pengiriman (jika memilih opsi Delivery) akan dihitung pada halaman Checkout.
+            </p>
+
+            <button type="button" class="btn-primary btn-block btn-lg" id="checkoutBtn">
+              Lanjut ke Checkout 🚀
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty Cart State -->
+      <div class="empty-state" id="emptyCart" style="display:none;">
+        <div class="empty-state-icon">🛒</div>
+        <h3>Keranjang Belanja Anda Kosong</h3>
+        <p>Anda belum menambahkan kopi atau minuman apa pun ke keranjang.</p>
+        <a href="menu.html" class="btn-primary btn-lg">Pesan Kopi Sekarang ☕</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
+          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online terbaik dengan kualitas premium.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu Kopi</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang</a></li>
+            <li><a href="orders.html">Pesanan</a></li>
+            <li><a href="profile.html">Akun Saya</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li>📍 Jl. Kopi Nusantara No. 42, Jakarta</li>
+            <li>📞 +62 812-3456-7890</li>
+            <li>✉️ hello@smartcafe.id</li>
+            <li>🕐 08:00 - 22:00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SmartCafe. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function clearCartConfirm() {
+      if (confirm('Kosongkan semua menu dari keranjang belanja?')) {
+        clearCart();
+        renderCart();
+        showToast('Keranjang telah dikosongkan.', 'info');
+      }
+    }
+  </script>
+</body>
+</html>

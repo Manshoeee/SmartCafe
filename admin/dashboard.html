@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - SmartCafe</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminDashboardView">
+
+  <div class="admin-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="dashboard.html" class="admin-logo">
+          ☕ Smart<span class="logo-accent">Cafe</span> <small class="admin-badge">ADMIN</small>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="nav-section-label">MENU UTAMA</div>
+        <a href="dashboard.html" class="admin-nav-item active">
+          <span class="nav-icon">📊</span> Ringkasan Dashboard
+        </a>
+        <a href="products.html" class="admin-nav-item">
+          <span class="nav-icon">📦</span> Kelola Menu Produk
+        </a>
+        <a href="orders.html" class="admin-nav-item">
+          <span class="nav-icon">🛒</span> Kelola Pesanan
+        </a>
+        <a href="customers.html" class="admin-nav-item">
+          <span class="nav-icon">👥</span> Data Pelanggan
+        </a>
+        <a href="vouchers.html" class="admin-nav-item">
+          <span class="nav-icon">🎫</span> Promo & Voucher
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 25px;">PINTASAN</div>
+        <a href="../index.html" class="admin-nav-item" target="_blank">
+          <span class="nav-icon">🌐</span> Buka Website Toko ↗
+        </a>
+        <button type="button" class="admin-nav-item text-danger" onclick="adminLogout()" style="width:100%; border:none; background:none; text-align:left; cursor:pointer;">
+          <span class="nav-icon">🚪</span> Keluar Sesi Admin
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-pill">
+          <div class="user-avatar-sm">👤</div>
+          <div class="user-info-text">
+            <strong id="adminUserName">Admin SmartCafe</strong>
+            <small id="adminUserRole">Administrator</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="topbar-toggle-btn" aria-label="Toggle Sidebar">
+            ☰
+          </button>
+          <h2 class="topbar-title">Ringkasan Penjualan & Performa</h2>
+        </div>
+
+        <div class="topbar-right">
+          <a href="products.html" class="btn-primary btn-sm">+ Tambah Menu</a>
+        </div>
+      </header>
+
+      <!-- Auth Warning Banner (if accessed directly by non-admin) -->
+      <div id="adminAuthWarning" class="alert alert-warning" style="display:none; margin: 20px 30px 0;">
+        ⚠️ Anda belum login sebagai administrator. <button onclick="loginAsDemoAdmin()" class="btn-sm btn-primary" style="margin-left: 10px;">Masuk Otomatis sebagai Admin Demo</button>
+      </div>
+
+      <!-- Content Container -->
+      <div class="admin-content">
+        
+        <!-- 4 Stats Cards Grid -->
+        <div class="admin-stats-grid">
+          
+          <div class="stat-card">
+            <div class="stat-icon-wrapper bg-gold-light">
+              <span>🛒</span>
+            </div>
+            <div class="stat-data">
+              <span class="stat-label">Total Pesanan</span>
+              <h3 class="stat-value" id="statTotalOrders">0</h3>
+              <small class="stat-growth text-success">↑ Akumulasi transaksi</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper bg-success-light">
+              <span>💰</span>
+            </div>
+            <div class="stat-data">
+              <span class="stat-label">Total Pendapatan</span>
+              <h3 class="stat-value" id="statTotalRevenue">Rp 0</h3>
+              <small class="stat-growth text-success">↑ Pesanan valid lunas</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper bg-info-light">
+              <span>👥</span>
+            </div>
+            <div class="stat-data">
+              <span class="stat-label">Pelanggan Terdaftar</span>
+              <h3 class="stat-value" id="statTotalCustomers">0</h3>
+              <small class="stat-growth text-muted">Akun terverifikasi</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper bg-warning-light">
+              <span>⏳</span>
+            </div>
+            <div class="stat-data">
+              <span class="stat-label">Perlu Diproses</span>
+              <h3 class="stat-value" id="statPendingOrders">0</h3>
+              <small class="stat-growth text-warning">Pesanan antre/konfirmasi</small>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent Orders Table Section -->
+        <div class="admin-card" style="margin-top: 30px;">
+          <div class="admin-card-header flex-header">
+            <div>
+              <h3>Pesanan Masuk Terbaru</h3>
+              <p class="text-muted text-sm">Daftar transaksi kopi yang baru saja dibuat pelanggan.</p>
+            </div>
+            <a href="orders.html" class="btn-sm btn-outline">Lihat Semua Pesanan →</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Pelanggan</th>
+                  <th>Metode</th>
+                  <th>Jumlah Menu</th>
+                  <th>Total Tagihan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Help & Operations Banner -->
+        <div class="admin-two-cols" style="margin-top: 30px;">
+          <div class="admin-card">
+            <h3>Pintasan Pengelolaan Cepat</h3>
+            <div class="quick-links-grid" style="margin-top: 15px;">
+              <a href="products.html" class="quick-tile">
+                <span class="tile-icon">☕</span>
+                <strong>Perbarui Stok Menu</strong>
+                <small class="text-muted">Edit ketersediaan & harga</small>
+              </a>
+              <a href="orders.html" class="quick-tile">
+                <span class="tile-icon">🔄</span>
+                <strong>Update Status Pesanan</strong>
+                <small class="text-muted">Proses barista hingga selesai</small>
+              </a>
+              <a href="vouchers.html" class="quick-tile">
+                <span class="tile-icon">🎟️</span>
+                <strong>Buat Voucher Baru</strong>
+                <small class="text-muted">Tambah kode diskon promosi</small>
+              </a>
+              <a href="customers.html" class="quick-tile">
+                <span class="tile-icon">📋</span>
+                <strong>Lihat Data Member</strong>
+                <small class="text-muted">Total belanja pelanggan</small>
+              </a>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Catatan Barista & Operasional Outlet</h3>
+            <ul class="admin-notes-list" style="margin-top: 15px;">
+              <li>✓ Pastikan mesin espresso dipanaskan 20 menit sebelum jam buka outlet (07:40 WIB).</li>
+              <li>✓ Kalibrasi grinder biji Arabika dilakukan setiap pergantian shift pagi dan sore.</li>
+              <li>✓ Setiap pesanan dengan status <em>Delivery</em> wajib disegel menggunakan stiker thermal.</li>
+              <li>✓ Seluruh data transaksi di dashboard ini tersinkronisasi otomatis via LocalStorage.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal" id="adminOrderDetailModal">
+    <div class="modal-content modal-receipt-card">
+      <button class="modal-close-btn" onclick="closeModal('adminOrderDetailModal')">&times;</button>
+      <div id="adminOrderDetailContent">
+        <!-- Rendered by admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

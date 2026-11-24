@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pesanan - SmartCafe Admin</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminOrdersView">
+
+  <div class="admin-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="dashboard.html" class="admin-logo">
+          ☕ Smart<span class="logo-accent">Cafe</span> <small class="admin-badge">ADMIN</small>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="nav-section-label">MENU UTAMA</div>
+        <a href="dashboard.html" class="admin-nav-item">
+          <span class="nav-icon">📊</span> Ringkasan Dashboard
+        </a>
+        <a href="products.html" class="admin-nav-item">
+          <span class="nav-icon">📦</span> Kelola Menu Produk
+        </a>
+        <a href="orders.html" class="admin-nav-item active">
+          <span class="nav-icon">🛒</span> Kelola Pesanan
+        </a>
+        <a href="customers.html" class="admin-nav-item">
+          <span class="nav-icon">👥</span> Data Pelanggan
+        </a>
+        <a href="vouchers.html" class="admin-nav-item">
+          <span class="nav-icon">🎫</span> Promo & Voucher
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 25px;">PINTASAN</div>
+        <a href="../index.html" class="admin-nav-item" target="_blank">
+          <span class="nav-icon">🌐</span> Buka Website Toko ↗
+        </a>
+        <button type="button" class="admin-nav-item text-danger" onclick="adminLogout()" style="width:100%; border:none; background:none; text-align:left; cursor:pointer;">
+          <span class="nav-icon">🚪</span> Keluar Sesi Admin
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-pill">
+          <div class="user-avatar-sm">👤</div>
+          <div class="user-info-text">
+            <strong id="adminUserName">Admin SmartCafe</strong>
+            <small id="adminUserRole">Administrator</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="topbar-toggle-btn" aria-label="Toggle Sidebar">
+            ☰
+          </button>
+          <h2 class="topbar-title">Manajemen Transaksi & Pesanan Masuk</h2>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="admin-content">
+        
+        <div class="admin-card">
+          <div class="admin-card-header flex-header">
+            <div>
+              <h3>Daftar Seluruh Pesanan Masuk</h3>
+              <p class="text-muted text-sm">Ubah status pesanan secara real-time untuk memandu barista dan kurir.</p>
+            </div>
+
+            <!-- Controls (Search & Status filter) -->
+            <div class="admin-table-controls">
+              <div class="search-bar-box" style="width: 250px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="adminOrderSearch" placeholder="Cari ID/Pelanggan...">
+              </div>
+
+              <select id="adminOrderFilter" class="custom-select-sm">
+                <option value="all">Semua Status</option>
+                <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                <option value="Pesanan Diterima">Pesanan Diterima</option>
+                <option value="Sedang Diproses">Sedang Diproses</option>
+                <option value="Siap Diambil">Siap Diambil</option>
+                <option value="Sedang Diantar">Sedang Diantar</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No. Pesanan & Waktu</th>
+                  <th>Data Pemesan</th>
+                  <th>Metode Order</th>
+                  <th>Menu Dipesan</th>
+                  <th>Total & Bayar</th>
+                  <th>Ubah Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal" id="adminOrderDetailModal">
+    <div class="modal-content modal-receipt-card">
+      <button class="modal-close-btn" onclick="closeModal('adminOrderDetailModal')">&times;</button>
+      <div id="adminOrderDetailContent">
+        <!-- Rendered by admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
