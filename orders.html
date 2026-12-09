@@ -3,166 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Riwayat Pesanan - SmartCafe</title>
-  <meta name="description" content="Lacak riwayat transaksi dan status pemesanan kopi SmartCafe Anda.">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <meta name="description" content="Lihat status, bayar, dan ulangi pesanan SmartCafe yang tersimpan di perangkat ini.">
+  <meta name="theme-color" content="#12100d">
+  <title>Pesanan · SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="bg-cream">
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar-container">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
-      </a>
+  <main class="page shell" id="main">
+    <header class="page-head">
+      <h1>Pesanan.</h1>
+      <p>Status, pembayaran, dan riwayat pesanan yang tersimpan di perangkat ini.</p>
+    </header>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="menu.html">Menu Kopi</a></li>
-        <li><a href="promo.html">Promo</a></li>
-        <li><a href="about.html">Tentang Kami</a></li>
-        <li><a href="contact.html">Kontak</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="cart.html" class="cart-icon" title="Keranjang Belanja">
-          🛒 <span class="cart-count" id="cartCount">0</span>
-        </a>
-        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
-        <a href="register.html" class="btn-register" id="btnRegisterNav">Register</a>
-        
-        <div class="user-menu" id="userMenu" style="display:none;">
-          <button class="user-avatar" id="userAvatar">👤</button>
-          <div class="user-dropdown" id="userDropdown">
-            <a href="profile.html">👤 Profil Saya</a>
-            <a href="orders.html">📦 Pesanan Saya</a>
-            <a href="profile.html#favorites">❤️ Menu Favorit</a>
-            <hr>
-            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Page Header -->
-  <header class="page-header" style="background-image: linear-gradient(rgba(35, 20, 18, 0.75), rgba(35, 20, 18, 0.82)), url('https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=1600&h=400&fit=crop');">
-    <div class="container page-header-content text-center">
-      <div class="breadcrumb">
-        <a href="index.html">Home</a> &gt; <span>Pesanan Saya</span>
-      </div>
-      <h1 class="page-title">Riwayat & Lacak Pesanan</h1>
-      <p class="page-subtitle">Pantau progres pesanan kopi Anda secara live dari barista hingga ke tangan Anda.</p>
-    </div>
-  </header>
-
-  <!-- Orders Section -->
-  <main class="section orders-section">
-    <div class="container">
-      
-      <!-- Filter Bar -->
-      <div class="orders-filter-bar">
-        <div class="search-bar-box" style="flex: 1; max-width: 400px;">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="orderSearchInput" placeholder="Cari ID Pesanan (misal: SC-123456)...">
-        </div>
-
-        <div class="select-group" style="align-items: center;">
-          <label for="orderStatusFilter" style="white-space: nowrap;">Status:</label>
-          <select id="orderStatusFilter" class="custom-select">
-            <option value="all">Semua Status</option>
-            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
-            <option value="Pesanan Diterima">Pesanan Diterima</option>
-            <option value="Sedang Diproses">Sedang Diproses</option>
-            <option value="Siap Diambil">Siap Diambil</option>
-            <option value="Sedang Diantar">Sedang Diantar</option>
-            <option value="Selesai">Selesai</option>
-            <option value="Dibatalkan">Dibatalkan</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Orders List Container -->
-      <div class="orders-list-grid" id="ordersListContainer" style="margin-top: 25px;">
-        <!-- Rendered by orders.js -->
-      </div>
-
-      <!-- Empty State -->
-      <div class="empty-state" id="emptyOrdersState" style="display:none; padding: 60px 20px;">
-        <div class="empty-state-icon">📋</div>
-        <h3>Belum Ada Pesanan yang Sesuai</h3>
-        <p>Anda belum memiliki riwayat transaksi kopi yang cocok dengan filter pencarian ini.</p>
-        <a href="menu.html" class="btn-primary btn-lg">Pesan Kopi Sekarang ☕</a>
-      </div>
-
-    </div>
+    <div id="ordersRoot" aria-live="polite"></div>
   </main>
 
-  <!-- Order Detail Modal Overlay -->
-  <div class="modal" id="orderDetailModal">
-    <div class="modal-content modal-receipt-card">
-      <button class="modal-close-btn" onclick="closeModal('orderDetailModal')">&times;</button>
-      <div id="orderDetailModalContent">
-        <!-- Rendered by orders.js -->
-      </div>
+  <div id="orderReceiptModal" class="modal" aria-hidden="true">
+    <div class="modal__scrim" data-close-receipt></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div id="orderReceiptContent"></div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
-          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online terbaik dengan kualitas premium.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Menu</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="menu.html">Menu Kopi</a></li>
-            <li><a href="promo.html">Promo</a></li>
-            <li><a href="about.html">Tentang Kami</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Layanan</h4>
-          <ul>
-            <li><a href="cart.html">Keranjang</a></li>
-            <li><a href="orders.html">Pesanan</a></li>
-            <li><a href="profile.html">Akun Saya</a></li>
-            <li><a href="contact.html">Hubungi Kami</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Kontak</h4>
-          <ul>
-            <li>📍 Jl. Kopi Nusantara No. 42, Jakarta</li>
-            <li>📞 +62 812-3456-7890</li>
-            <li>✉️ hello@smartcafe.id</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SmartCafe. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  <div data-site-footer></div>
 
-  <!-- Scripts -->
   <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
   <script src="js/orders.js"></script>
 </body>
 </html>

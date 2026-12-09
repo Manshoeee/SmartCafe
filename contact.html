@@ -1,318 +1,95 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hubungi Kami - SmartCafe</title>
-  <meta name="description" content="Hubungi tim SmartCafe untuk pertanyaan, saran, pemesanan katering event, atau bantuan pelanggan.">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <meta name="description" content="Hubungi SmartCafe untuk pertanyaan menu, pesanan, atau kerja sama kedai.">
+  <meta name="theme-color" content="#12100d">
+  <title>Kontak Â· SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar-container">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span>
-      </a>
+  <main class="page shell" id="main">
+    <header class="page-head">
+      <h1>Bicara dengan kami.</h1>
+      <p>Pertanyaan menu, pesanan yang belum sampai, atau ide kerja sama. Kami membaca semuanya.</p>
+    </header>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="menu.html">Menu Kopi</a></li>
-        <li><a href="promo.html">Promo</a></li>
-        <li><a href="about.html">Tentang Kami</a></li>
-        <li><a href="contact.html" class="active">Kontak</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="cart.html" class="cart-icon" title="Keranjang Belanja">
-          🛒 <span class="cart-count" id="cartCount">0</span>
-        </a>
-        <a href="login.html" class="btn-login" id="btnLoginNav">Login</a>
-        <a href="register.html" class="btn-register" id="btnRegisterNav">Register</a>
-        
-        <div class="user-menu" id="userMenu" style="display:none;">
-          <button class="user-avatar" id="userAvatar">👤</button>
-          <div class="user-dropdown" id="userDropdown">
-            <a href="profile.html">👤 Profil Saya</a>
-            <a href="orders.html">📦 Pesanan Saya</a>
-            <a href="profile.html#favorites">❤️ Menu Favorit</a>
-            <hr>
-            <a href="#" id="logoutBtn" class="text-danger">🚪 Keluar</a>
+    <div class="contact-layout">
+      <section class="contact-panel reveal" data-reveal>
+        <h2>Kirim pesan.</h2>
+        <p>Formulir ini contoh untuk demo. Pesan tidak dikirim ke server, tetapi kamu bisa melihat alurnya.</p>
+        <form class="contact-form" id="contactForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Nama</label>
+              <input type="text" id="contactName" name="name" placeholder="Nama kamu" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="nama@email.com" autocomplete="email" required>
+            </div>
           </div>
+          <div class="field">
+            <label for="contactTopic">Topik</label>
+            <select id="contactTopic" name="topic" required>
+              <option value="">Pilih topik</option>
+              <option value="Menu dan pesanan">Menu dan pesanan</option>
+              <option value="Kerja sama kedai">Kerja sama kedai</option>
+              <option value="Catering dan acara">Catering dan acara</option>
+              <option value="Masukan layanan">Masukan layanan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contactMessage">Pesan</label>
+            <textarea id="contactMessage" name="message" placeholder="Tulis pesanmu" required></textarea>
+          </div>
+          <button type="submit" class="button button--block">Kirim pesan</button>
+        </form>
+      </section>
+
+      <aside class="contact-info reveal" data-reveal>
+        <h2>Atau datang langsung.</h2>
+        <p>Bar buka setiap hari. Kalau sedang ramai, pesan dari meja lewat menu digital.</p>
+        <dl class="contact-list">
+          <div class="reveal" data-reveal><dt>Alamat</dt>
+            <dd>Jl. Kopi Nusantara No. 42, Kebayoran Baru, Jakarta Selatan</dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Telepon</dt>
+            <dd><a href="tel:+6281234567890">+62 812-3456-7890</a></dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Email</dt>
+            <dd><a href="mailto:hello@smartcafe.id">hello@smartcafe.id</a></dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Jam buka</dt>
+            <dd>Seninâ€“Jumat 08.00â€“22.00<br>Sabtuâ€“Minggu 08.00â€“23.00</dd>
+          </div>
+        </dl>
+        <div class="contact-aside reveal" data-reveal>
+          <p>Untuk pesanan yang sudah dibuat, buka halaman pesanan. Nomor pesanan adalah cara tercepat kami menemukan slipmu.</p>
+          <a class="text-action" href="orders.html">Buka halaman pesanan</a>
         </div>
-      </div>
+      </aside>
     </div>
-  </nav>
 
-  <!-- Page Header -->
-  <header class="page-header" style="background-image: linear-gradient(rgba(35, 20, 18, 0.75), rgba(35, 20, 18, 0.82)), url('https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=1600&h=400&fit=crop');">
-    <div class="container page-header-content text-center">
-      <div class="breadcrumb">
-        <a href="index.html">Home</a> &gt; <span>Kontak</span>
-      </div>
-      <h1 class="page-title">Hubungi SmartCafe</h1>
-      <p class="page-subtitle">Ada pertanyaan, masukan, atau ingin kerja sama acara? Kami selalu senang mendengar dari Anda.</p>
-    </div>
-  </header>
-
-  <!-- Contact Information & Form Section -->
-  <main class="section contact-section">
-    <div class="container">
-      
-      <div class="contact-grid">
-        
-        <!-- Left Column: Contact Form -->
-        <div class="contact-form-column">
-          <div class="form-card">
-            <h3>Kirimkan Pesan Anda</h3>
-            <p class="text-muted text-sm" style="margin-bottom: 20px;">
-              Isi formulir di bawah ini dan tim customer service kami akan merespons dalam 1x24 jam.
-            </p>
-
-            <form id="contactForm">
-              <div class="form-group">
-                <label for="contactName">Nama Lengkap <span class="text-danger">*</span></label>
-                <input type="text" id="contactName" class="form-control" placeholder="Nama Anda" required>
-              </div>
-
-              <div class="form-group">
-                <label for="contactEmail">Alamat Email <span class="text-danger">*</span></label>
-                <input type="email" id="contactEmail" class="form-control" placeholder="nama@email.com" required>
-              </div>
-
-              <div class="form-group">
-                <label for="contactSubject">Topik / Subjek <span class="text-danger">*</span></label>
-                <select id="contactSubject" class="form-control" required>
-                  <option value="">Pilih Topik Pesan...</option>
-                  <option value="Tanya Menu & Pesanan">Pertanyaan Seputar Menu & Pesanan</option>
-                  <option value="Kerja Sama / Catering Event">Catering Kopi & Kerja Sama Event</option>
-                  <option value="Kritik & Saran Layanan">Kritik & Saran Layanan</option>
-                  <option value="Kemitraan UMKM">Kemitraan Biji Kopi Petani</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="contactMessage">Isi Pesan <span class="text-danger">*</span></label>
-                <textarea id="contactMessage" class="form-control" rows="4" placeholder="Tuliskan pesan Anda secara detail..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary btn-block btn-lg" style="margin-top: 15px;">
-                Kirim Pesan Sekarang ✉️
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Right Column: Outlet & Direct Contact Info -->
-        <div class="contact-info-column">
-          <div class="contact-info-card">
-            <h3>Informasi Outlet SmartCafe</h3>
-            <p class="text-muted text-sm">Datang langsung ke cafe kami atau hubungi saluran resmi berikut:</p>
-
-            <div class="info-list">
-              <div class="info-item">
-                <span class="info-icon">📍</span>
-                <div>
-                  <strong>Alamat Outlet:</strong>
-                  <p>Jl. Kopi Nusantara No. 42, Kebayoran Baru, Jakarta Selatan 12180</p>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <span class="info-icon">📞</span>
-                <div>
-                  <strong>Hotline Telepon & CS:</strong>
-                  <p>+62 812-3456-7890 / (021) 555-8901</p>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <span class="info-icon">✉️</span>
-                <div>
-                  <strong>Alamat Email:</strong>
-                  <p>hello@smartcafe.id / support@smartcafe.id</p>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <span class="info-icon">🕐</span>
-                <div>
-                  <strong>Jam Operasional:</strong>
-                  <p>Senin - Jumat: 08:00 - 22:00 WIB<br>Sabtu - Minggu: 08:00 - 23:00 WIB</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- WhatsApp Direct Action Button -->
-            <div style="margin-top: 25px;">
-              <a href="https://wa.me/6281234567890?text=Halo%20SmartCafe,%20saya%20ingin%20bertanya%20seputar%20pemesanan%20kopi" 
-                 target="_blank" rel="noopener" class="btn-whatsapp btn-block text-center">
-                💬 Hubungi Kami via WhatsApp Langsung
-              </a>
-            </div>
-
-            <!-- Map Placeholder Box -->
-            <div class="map-placeholder-box">
-              <span style="font-size: 32px;">🗺️</span>
-              <p><strong>Lokasi Strategis SmartCafe</strong></p>
-              <small class="text-muted">Dekat stasiun MRT & halte TransJakarta. Parkir luas tersedia.</small>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- FAQ Accordion Section -->
-      <div class="faq-section" style="margin-top: 60px;">
-        <div class="section-header text-center">
-          <span class="section-tag">PERTANYAAN UMUM</span>
-          <h2 class="section-title">Frequently Asked Questions (FAQ)</h2>
-          <p class="section-desc">Temukan jawaban cepat atas pertanyaan yang sering diajukan pelanggan kami.</p>
-        </div>
-
-        <div class="faq-accordion-container">
-          
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Bagaimana cara memesan kopi di SmartCafe?</span>
-              <span class="faq-toggle">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Sangat mudah! Buka halaman <strong>Menu Kopi</strong>, pilih minuman yang Anda suka, tentukan jumlahnya, lalu klik tombol "+ Pesan". Masuk ke <strong>Keranjang</strong>, masukkan kode voucher jika punya, lalu tekan <strong>Checkout</strong> untuk memilih Dine In, Take Away, atau Delivery.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Metode pembayaran apa saja yang tersedia?</span>
-              <span class="faq-toggle">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Kami menerima pembayaran melalui QRIS (mendukung GoPay, OVO, Dana, ShopeePay, BCA Mobile, dll), Transfer Bank ke Virtual Account BCA, dan pembayaran tunai (Cash) di kasir atau secara COD saat kurir mengantar pesanan.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Berapa lama estimasi pesanan sampai untuk pengiriman Delivery?</span>
-              <span class="faq-toggle">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Waktu peracikan kopi oleh barista membutuhkan waktu sekitar 5-10 menit. Untuk pengiriman Delivery dalam radius 5 km, estimasi waktu antar berkisar antara 20 hingga 30 menit dengan packaging thermal khusus agar suhu minuman tetap terjaga.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Apakah saya bisa memesan tanpa membuat akun terlebih dahulu?</span>
-              <span class="faq-toggle">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Ya, Anda bisa langsung memesan sebagai Tamu (Guest) dengan mengisi Nama dan nomor WhatsApp pada halaman Checkout. Namun kami sangat menyarankan membuat akun agar Anda bisa melacak status pesanan secara live dan menyimpan menu favorit.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Bagaimana cara menggunakan kode promo atau voucher diskon?</span>
-              <span class="faq-toggle">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Salin kode voucher yang tersedia di halaman <strong>Promo</strong> (contoh: <code>KOPI10</code> atau <code>HEMAT20</code>), lalu tempelkan pada kolom voucher di halaman Keranjang atau Checkout dan klik tombol "Gunakan". Diskon akan langsung memotong total tagihan Anda.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
+    <div class="photo-strip reveal" data-reveal aria-label="Suasana kedai">
+      <figure><img src="assets/img/atmosphere/barista.jpg" alt="Barista menuang susu" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/table.jpg" alt="Cangkir kopi di atas meja" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/espresso-bar.jpg" alt="Bar espresso di ruang gelap" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/cafe-interior.jpg" alt="Interior kedai kopi" width="1600" height="1200" loading="lazy"></figure>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3><span class="logo-icon">☕</span> Smart<span class="logo-accent">Cafe</span></h3>
-          <p>Your Perfect Coffee, Just One Click Away. Platform pemesanan kopi online terbaik dengan kualitas premium.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Menu</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="menu.html">Menu Kopi</a></li>
-            <li><a href="promo.html">Promo</a></li>
-            <li><a href="about.html">Tentang Kami</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Layanan</h4>
-          <ul>
-            <li><a href="cart.html">Keranjang</a></li>
-            <li><a href="orders.html">Pesanan</a></li>
-            <li><a href="profile.html">Akun Saya</a></li>
-            <li><a href="contact.html">Hubungi Kami</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Kontak</h4>
-          <ul>
-            <li>📍 Jl. Kopi Nusantara No. 42, Jakarta</li>
-            <li>📞 +62 812-3456-7890</li>
-            <li>✉️ hello@smartcafe.id</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SmartCafe. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  <div data-site-footer></div>
 
-  <!-- Scripts -->
   <script src="js/main.js"></script>
-  <script>
-    // Contact form handler
-    document.getElementById('contactForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = document.getElementById('contactName').value.trim();
-      const subject = document.getElementById('contactSubject').value;
-
-      showToast(`Terima kasih ${name}, pesan Anda mengenai "${subject}" berhasil kami terima!`, 'success');
-      this.reset();
-    });
-
-    // FAQ Accordion toggle
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', function () {
-        const item = this.parentElement;
-        const isOpen = item.classList.contains('active');
-
-        // Close others
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-
-        if (!isOpen) {
-          item.classList.add('active');
-          this.querySelector('.faq-toggle').textContent = '−';
-        } else {
-          this.querySelector('.faq-toggle').textContent = '+';
-        }
-      });
-    });
-  </script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>
+
